@@ -1090,3 +1090,28 @@
 }.mod-pedal-boxy{{{cns}}} .mod-control-group.mod-green .mod-knob .mod-knob-image {
     background-image:url(/resources/knobs/boxy/green.png{{{ns}}});
 }
+
+.mod-pedal-boxy{{{cns}}}.mod-boxy100 {height:475px;background-size:100% 100%}
+.mod-pedal-boxy{{{cns}}} .mod-plugin-brand {display:none}
+.mod-pedal-boxy{{{cns}}} .mod-plugin-name {top:406px;left:45px;right:110px;text-align:left}
+.mod-pedal-boxy{{{cns}}} .mod-light {top:399px;left:245px;right:auto;width:32px}
+.mod-pedal-boxy{{{cns}}} .mod-footswitch {bottom:29px;left:auto;right:46px}
+.mod-pedal-boxy{{{cns}}} .za-display {
+    position:absolute;top:173px;left:26px;right:26px;display:grid;grid-template-columns:220px 1fr;
+    column-gap:12px;padding:12px 10px 6px;background:#192126;color:#e4ebed;border-radius:7px;
+    box-shadow:inset 0 1px 5px #090e10;font:12px Arial,sans-serif;pointer-events:none;
+}
+.mod-pedal-boxy{{{cns}}} .za-display h3 {font:600 11px/14px Arial,sans-serif;letter-spacing:.04em;margin:0 0 5px;color:#dfe7ea;text-align:left}
+.mod-pedal-boxy{{{cns}}} .za-display canvas {display:block;width:220px;height:170px}
+.mod-pedal-boxy{{{cns}}} .za-reduction {padding-right:3px}
+.mod-pedal-boxy{{{cns}}} .za-band {margin-top:19px;color:var(--band);font:600 12px Arial,sans-serif}
+.mod-pedal-boxy{{{cns}}} .za-band b {float:right;font:11px/15px monospace;color:#e4ebed}
+.mod-pedal-boxy{{{cns}}} .za-track {clear:both;height:6px;margin-top:6px;border-radius:2px;overflow:hidden;background:#37464e}
+.mod-pedal-boxy{{{cns}}} .za-track i {display:block;height:100%;width:0;background:var(--band)}
+.mod-pedal-boxy{{{cns}}} .za-band {margin-top:13px}
+.mod-pedal-boxy{{{cns}}} .za-enable {pointer-events:auto;position:relative;z-index:31;cursor:pointer;background:#20292e;border:1px solid #718088;border-radius:4px;padding:3px 6px;color:#c5cccf;font:600 11px/14px Arial,sans-serif}
+.mod-pedal-boxy{{{cns}}} .za-enable[aria-pressed="true"] {background:var(--band);border-color:var(--band);color:#182126}
+.mod-pedal-boxy{{{cns}}} .mod-slider {height:150px}
+.mod-pedal-boxy{{{cns}}} .mod-slider .mod-slider-title {padding:0 0 2px}
+.mod-pedal-boxy{{{cns}}} .za-unit {display:block;height:10px;font:9px/10px Arial,sans-serif}
+.mod-pedal-boxy{{{cns}}} .za-reading {display:block;position:absolute;bottom:0;left:0;right:0;font:600 10px/13px Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;pointer-events:none}

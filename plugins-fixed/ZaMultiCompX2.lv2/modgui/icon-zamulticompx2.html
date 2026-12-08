@@ -6,10 +6,15 @@
     <div class="mod-control-group clearfix">
         {{#controls}}
         <div class="mod-slider" mod-role="icon-button" mod-button-type="slider">
-            <span class="mod-slider-title">{{name}}</span>
+            <span class="mod-slider-title">{{name}}<small class="za-unit"></small></span>
             <div class="mod-slider-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
+            <span class="za-reading" data-symbol="{{symbol}}"></span>
         </div>
         {{/controls}}
+    </div>
+    <div class="za-display">
+        <div><h3>Transfer curve</h3><canvas width="440" height="340" aria-label="Input versus output level in decibels"></canvas></div>
+        <div class="za-reduction"><h3>Gain reduction</h3><div class="za-band" style="--band:#ff8170"><button type="button" class="za-enable" mod-role="input-control-port" mod-widget="switch" mod-port-symbol="toggle1" title="Enable low band compression">Low</button><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#a5df86"><button type="button" class="za-enable" mod-role="input-control-port" mod-widget="switch" mod-port-symbol="toggle2" title="Enable mid band compression">Mid</button><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#82baff"><button type="button" class="za-enable" mod-role="input-control-port" mod-widget="switch" mod-port-symbol="toggle3" title="Enable high band compression">High</button><b>0.0 dB</b><div class="za-track"><i></i></div></div></div>
     </div>
    <div class="mod-footswitch" mod-role="bypass"></div>
    <div class="mod-pedal-input">

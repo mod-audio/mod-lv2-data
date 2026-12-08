@@ -14,6 +14,9 @@
         modgui:panel "12-sliders" ;
         modgui:color "cream" ;
         modgui:knob "black" ;
+        modgui:javascript <modgui/dynamics.js> ;
+        modgui:monitoredOutputs [ lv2:symbol "gr1" ], [ lv2:symbol "gr2" ], [ lv2:symbol "gr3" ],
+                                [ lv2:symbol "outlo" ], [ lv2:symbol "outmed" ], [ lv2:symbol "outhi" ] ;
         modgui:port [
             lv2:index 0 ;
             lv2:symbol "thr1" ;
