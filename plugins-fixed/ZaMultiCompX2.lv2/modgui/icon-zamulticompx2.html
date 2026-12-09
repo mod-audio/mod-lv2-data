@@ -1,22 +1,99 @@
-<div class="mod-pedal mod-pedal-boxy{{{cns}}} mod-twelve-sliders mod-boxy100 mod-{{color}} {{color}}">
-    <div mod-role="drag-handle" class="mod-drag-handle"></div>
-    <div class="mod-plugin-brand"><h1>{{brand}}</h1></div>
-    <div class="mod-plugin-name"><h1>{{label}}</h1></div>
-    <div class="mod-light on" mod-role="bypass-light"></div>
-    <div class="mod-control-group clearfix">
-        {{#controls}}
-        <div class="mod-slider" mod-role="icon-button" mod-button-type="slider">
-            <span class="mod-slider-title">{{name}}<small class="za-unit"></small></span>
-            <div class="mod-slider-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-            <span class="za-reading" data-symbol="{{symbol}}"></span>
-        </div>
-        {{/controls}}
-    </div>
-    <div class="za-display">
-        <div><h3>Transfer curve</h3><canvas width="440" height="340" aria-label="Input versus output level in decibels"></canvas></div>
-        <div class="za-reduction"><h3>Gain reduction</h3><div class="za-band" style="--band:#ff8170"><button type="button" class="za-enable" mod-role="input-control-port" mod-widget="switch" mod-port-symbol="toggle1" title="Enable low band compression">Low</button><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#a5df86"><button type="button" class="za-enable" mod-role="input-control-port" mod-widget="switch" mod-port-symbol="toggle2" title="Enable mid band compression">Mid</button><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#82baff"><button type="button" class="za-enable" mod-role="input-control-port" mod-widget="switch" mod-port-symbol="toggle3" title="Enable high band compression">High</button><b>0.0 dB</b><div class="za-track"><i></i></div></div></div>
-    </div>
-   <div class="mod-footswitch" mod-role="bypass"></div>
+<div class="mod-pedal za-multi{{{cns}}}">
+    <header><strong mod-role="drag-handle">ZaMultiCompX2</strong><div class="za-mode"><label hidden class="za-detector">Detector <select aria-label="Detector mode" mod-role="input-control-port" mod-port-symbol="linked" mod-widget="select"><option value="1">Linked</option><option value="2">Dual Mono</option><option value="0">Classic</option></select></label><label class="za-link-source">Link source <select aria-label="Stereo link source" title="Signal used for linked compression" mod-role="input-control-port" mod-port-symbol="stereodet" mod-widget="select"><option value="1">Louder channel</option><option value="0">L/R average</option></select></label></div><button class="za-bypass" mod-role="bypass">Bypass</button></header>
+    <div class="za-groups">
+    <section class="za-group" style="--band:#ff8170"><div class="za-band-head"><h3>Low</h3><span class="za-bass-mono" hidden><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="bassmono" mod-widget="switch" title="Sum the low band to mono after compression">Bass Mono</button></span><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="toggle1" mod-widget="switch" title="Enable Low compression">On</button><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="listen1" mod-widget="switch" title="Listen to Low">Solo</button></div>
+        <div class="za-faders"><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Thresh<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="thr1" title="Thresh"></div>
+            <span class="za-reading" data-symbol="thr1"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Ratio<small></small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="rat1" title="Ratio"></div>
+            <span class="za-reading" data-symbol="rat1"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Atk<small>ms</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="att1" title="Attack"></div>
+            <span class="za-reading" data-symbol="att1"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Rel<small>ms</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="rel1" title="Release"></div>
+            <span class="za-reading" data-symbol="rel1"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Knee<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="kn1" title="Knee"></div>
+            <span class="za-reading" data-symbol="kn1"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Makeup<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="mak1" title="Makeup"></div>
+            <span class="za-reading" data-symbol="mak1"></span>
+        </div></div></section>
+    <section class="za-group" style="--band:#a5df86"><div class="za-band-head"><h3>Mid</h3><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="toggle2" mod-widget="switch" title="Enable Mid compression">On</button><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="listen2" mod-widget="switch" title="Listen to Mid">Solo</button></div>
+        <div class="za-faders"><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Thresh<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="thr2" title="Thresh"></div>
+            <span class="za-reading" data-symbol="thr2"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Ratio<small></small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="rat2" title="Ratio"></div>
+            <span class="za-reading" data-symbol="rat2"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Atk<small>ms</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="att2" title="Attack"></div>
+            <span class="za-reading" data-symbol="att2"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Rel<small>ms</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="rel2" title="Release"></div>
+            <span class="za-reading" data-symbol="rel2"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Knee<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="kn2" title="Knee"></div>
+            <span class="za-reading" data-symbol="kn2"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Makeup<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="mak2" title="Makeup"></div>
+            <span class="za-reading" data-symbol="mak2"></span>
+        </div></div></section>
+    <section class="za-group" style="--band:#82baff"><div class="za-band-head"><h3>High</h3><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="toggle3" mod-widget="switch" title="Enable High compression">On</button><button type="button" class="za-switch" mod-role="input-control-port" mod-port-symbol="listen3" mod-widget="switch" title="Listen to High">Solo</button></div>
+        <div class="za-faders"><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Thresh<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="thr3" title="Thresh"></div>
+            <span class="za-reading" data-symbol="thr3"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Ratio<small></small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="rat3" title="Ratio"></div>
+            <span class="za-reading" data-symbol="rat3"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Atk<small>ms</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="att3" title="Attack"></div>
+            <span class="za-reading" data-symbol="att3"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Rel<small>ms</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="rel3" title="Release"></div>
+            <span class="za-reading" data-symbol="rel3"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Knee<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="kn3" title="Knee"></div>
+            <span class="za-reading" data-symbol="kn3"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Makeup<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="mak3" title="Makeup"></div>
+            <span class="za-reading" data-symbol="mak3"></span>
+        </div></div></section></div>
+    <div class="za-bottom">
+    <div class="za-plot"><h3>Transfer curve</h3><canvas width="440" height="340" aria-label="Input versus output level in decibels"></canvas></div>
+    <div class="za-reduction"><h3>Gain reduction</h3><div class="za-band" style="--band:#ff8170"><span>Low</span><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#a5df86"><span>Mid</span><b>0.0 dB</b><div class="za-track"><i></i></div></div><div class="za-band" style="--band:#82baff"><span>High</span><b>0.0 dB</b><div class="za-track"><i></i></div></div></div><div class="za-global"><div class="za-faders"><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Low/Mid<small>Hz</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="xover1" title="Low/Mid"></div>
+            <span class="za-reading" data-symbol="xover1"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Mid/High<small>Hz</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="xover2" title="Mid/High"></div>
+            <span class="za-reading" data-symbol="xover2"></span>
+        </div><div class="za-fader" mod-role="icon-button" mod-button-type="slider">
+            <label>Trim<small>dB</small></label>
+            <div class="za-slider-image" mod-role="input-control-port" mod-port-symbol="globalgain" title="Trim"></div>
+            <span class="za-reading" data-symbol="globalgain"></span>
+        </div></div></div></div>
    <div class="mod-pedal-input">
         {{#effect.ports.audio.input}}
         <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">

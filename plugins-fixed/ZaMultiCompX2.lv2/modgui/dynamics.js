@@ -1,7 +1,7 @@
 function (event) {
     var state = event.data;
     if (event.type === "start") {
-        var canvas = event.icon.find(".za-display canvas")[0];
+        var canvas = event.icon.find(".za-plot canvas")[0];
         if (!canvas) return;
         state.values = {};
         event.ports.forEach(function (port) { state.values[port.symbol] = port.value; });
@@ -9,8 +9,7 @@ function (event) {
         event.icon.find(".za-reading").each(function () {
             var symbol = this.dataset.symbol;
             readings[symbol] = this;
-            this.parentNode.querySelector(".za-unit").textContent =
-                symbol.startsWith("thr") ? "dB" : symbol.startsWith("rat") ? "" : "ms";
+
         });
         state.updateReading = function (symbol, value) {
             var field = readings[symbol];
@@ -21,6 +20,13 @@ function (event) {
         Object.keys(readings).forEach(function (symbol) {
             state.updateReading(symbol, state.values[symbol]);
         });
+        var detector = event.icon.find('[mod-port-symbol="stereodet"]')[0];
+        [["linked", ".za-detector"], ["bassmono", ".za-bass-mono"]].forEach(function (item) {
+            var wrapper = event.icon.find(item[1])[0];
+            if (state.values[item[0]] === undefined) wrapper.remove();
+            else wrapper.hidden = false;
+        });
+        var switches = event.icon.find(".za-switch").toArray();
         var rows = event.icon.find(".za-band").toArray();
         var colors = rows.map(function (row) { return row.style.getPropertyValue("--band"); });
         var levels = ["outlo", "outmed", "outhi"];
@@ -39,6 +45,10 @@ function (event) {
         state.draw = function () {
             state.pending = false;
             var v = state.values, ctx = canvas.getContext("2d");
+            switches.forEach(function (button) {
+                button.setAttribute("aria-pressed", String(v[button.getAttribute("mod-port-symbol")] > 0.5));
+            });
+            detector.parentElement.hidden = v.linked === 2;
             ctx.setTransform(2, 0, 0, 2, 0, 0);
             ctx.clearRect(0, 0, 220, 170);
             ctx.font = "10px Arial"; ctx.lineWidth = 0.7;
@@ -57,26 +67,28 @@ function (event) {
             var solo = v.listen1 || v.listen2 || v.listen3;
             rows.forEach(function (row, index) {
                 var n = index + 1, active = v["toggle" + n] > 0.5;
-                row.querySelector("button").setAttribute("aria-pressed", String(active));
+
                 var reduction = active ? Math.max(0, v["gr" + n]) : 0;
                 row.querySelector("b").textContent = active ? reduction.toFixed(1) + " dB" : "OFF";
                 row.querySelector("i").style.width = Math.min(100, reduction * 5) + "%";
                 if (solo && !v["listen" + n]) return;
                 var offset = v.globalgain + v["mak" + n];
+                function curveY(input) {
+                    return y(transfer(input, v["thr" + n], v["rat" + n], v["kn" + n]) + offset);
+                }
                 ctx.setLineDash(active ? [] : [3, 3]);
                 ctx.globalAlpha = active ? 1 : 0.6;
                 ctx.strokeStyle = ctx.fillStyle = colors[index];
                 ctx.lineWidth = 1.6; ctx.beginPath();
                 for (var i = 0; i <= width; i++) {
                     var input = -56 + 55 * i / width;
-                    var output = transfer(input, v["thr" + n], v["rat" + n], v["kn" + n]);
-                    if (i === 0) ctx.moveTo(left, y(output + offset));
-                    else ctx.lineTo(left + i, y(output + offset));
+                    if (i === 0) ctx.moveTo(left, curveY(input));
+                    else ctx.lineTo(left + i, curveY(input));
                 }
                 ctx.stroke();
                 if (active && state.received[levels[index]]) {
                     var level = v[levels[index]];
-                    ctx.beginPath(); ctx.arc(x(level), y(level - reduction + offset), 2.8, 0, 2 * Math.PI); ctx.fill();
+                    ctx.beginPath(); ctx.arc(x(level), curveY(level), 2.8, 0, 2 * Math.PI); ctx.fill();
                 }
             });
             ctx.restore();
